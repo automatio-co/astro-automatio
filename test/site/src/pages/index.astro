@@ -1,0 +1,9 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+const news = (await getCollection("news")).sort((a, b) => a.data.position - b.data.position);
+const page = await getEntry("pages", "docs");
+const { Content } = await render(await getEntry("trusted", "docs"));
+---
+<ul>{news.map(({ id, data }) => <li><a href={id}>{data.position} {data.title}</a></li>)}</ul>
+<pre>{page.data.title}: {page.body}</pre>
+<main><Content /></main>

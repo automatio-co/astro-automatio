@@ -1,0 +1,53 @@
+{
+  "name": "@automatio-ai/astro",
+  "version": "0.1.0",
+  "description": "Content loaders for Astro: turn a web search or a list of pages into a content collection, with Automatio",
+  "keywords": [
+    "withastro",
+    "astro-loader",
+    "astro",
+    "automatio",
+    "ai-agent",
+    "web-search",
+    "markdown"
+  ],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://automatio.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automatio-co/astro-automatio.git"
+  },
+  "bugs": "https://github.com/automatio-co/astro-automatio/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "automatio": "^0.1.0"
+  },
+  "peerDependencies": {
+    "astro": "^5.9.0 || ^6.0.0 || ^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "astro": "^7.5.5",
+    "typescript": "^5.9.3"
+  }
+}
